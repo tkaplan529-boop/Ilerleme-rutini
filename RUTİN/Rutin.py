@@ -336,22 +336,41 @@ with tab_gorunum:
     st.text(bilimsel_tarih[selected_day])
 
 
-# === SEKME 2: MÜFREDAT DÜZENLEME ALANI ===
+# === SEKME 2: MÜFREDAT DÜZENLEME ALANI (GÜNCELLENMİŞ) ===
 with tab_duzenle:
-    st.subheader("Müfredat Verilerini Düzenle")
-    st.markdown("İlgili saat bloğundaki akademik konuyu kalıcı olarak değiştirmek için aşağıdaki alanları güncelleyerek kaydet butonuna basınız.")
-    
+    st.subheader(f"Müfredat Düzenleme: {selected_week} | {selected_day}")
+    st.markdown("İlgili günün ders içeriklerini aşağıdan güncelleyip kaydet butonuna basınız. Değişiklikler anında yansıtılacaktır.")
+
+    # 1. Seçilen haftanın ve günün verisini al
+    gunluk_veriler = st.session_state.mufredat[selected_week][selected_day]
+
+    # 2. Düzenleme Formu
     with st.form("mufredat_duzenleme_formu"):
         yeni_gorevler = {}
-        for time_slot, details in current_tasks.items():
-            st.markdown(f"**{time_slot} | Katman: {details['kat']}**")
-            yeni_icerik = st.text_area(label="Müfredat İçeriği Açıklaması:", value=details['is'], height=70, key=f"edit_{time_slot}")
-            yeni_gorevler[time_slot] = {"kat": details['kat'], "is": yeni_icerik}
-            st.markdown("---")
+        
+        # Her bir saat bloğu için giriş alanları oluştur
+        for time_slot, details in gunluk_veriler.items():
+            st.markdown(f"#### ⏰ {time_slot}")
             
-        kaydet_butonu = st.form_submit_button("Değişiklikleri Veritabanına İşle")
+            # Kolon yapısı ile Katman ve İçeriği düzenle
+            col1, col2 = st.columns([1, 4])
+            with col1:
+                yeni_kat = st.text_input("Katman", value=details['kat'], key=f"edit_kat_{time_slot}")
+            with col2:
+                yeni_icerik = st.text_area("İçerik", value=details['is'], height=70, key=f"edit_is_{time_slot}")
+            
+            yeni_gorevler[time_slot] = {"kat": yeni_kat, "is": yeni_icerik}
+            st.divider() # Görsel ayrım
+
+        # 3. Kaydet Butonu
+        kaydet_butonu = st.form_submit_button("✅ Değişiklikleri Kaydet ve Güncelle")
         
         if kaydet_butonu:
+            # Session State'i güncelle
             st.session_state.mufredat[selected_week][selected_day] = yeni_gorevler
+            # Dosyaya yaz
             verileri_veritabanina_kaydet()
+            # Başarı mesajı ve sayfayı yenile
+            st.success(f"{selected_week} - {selected_day} başarıyla güncellendi!")
+            st.rerun() # Sayfayı otomatik yeniler, böylece değişiklikleri "Günlük Görünüm" sekmesinde anında görürsünüz.
             st.info("Müfredat değişiklikleri kalıcı veritabanı dosyasına başarıyla işlendi. Değişiklikleri 'Günlük Görünüm ve Takip' sekmesinden görebilirsiniz.")
