@@ -10,13 +10,13 @@ st.markdown("Metalurjik süreçler, mekanik modelleme ve endüstriyel süreç an
 DATA_FILE = "sistem_verileri.json"
 
 # -----------------------------------------------------------------------------
-# 1. VARSAYILAN MÜFREDAT VERİTABANI
+# 1. VARSAYILAN MÜFREDAT VERİTABANI (Hatalar Ayıklandı)
 # -----------------------------------------------------------------------------
 baslangic_mufredati = {
     "Hafta 1: Atomik Boyut, Kristal Kafes ve Sınır Koşulları": {
         "Pazartesi": {
             "08:15 - 09:45": {"kat": "Kaynak", "is": "Demir-Karbon (Fe-C) denge diyagramı, ostenit-ferrit faz dönüşümleri ve BCC/FCC kafes kararlılık analizi."},
-            "10:15 - 11:45": {"kat": "Montaj", "is": "Mikro yüzey topografyası, Ra/Rz pürüzlülük parametreleriและ yüzey temas mekaniği (Hertzian Contact)."},
+            "10:15 - 11:45": {"kat": "Montaj", "is": "Mikro yüzey topografyası, Ra/Rz pürüzlülük parametreleri ve yüzey temas mekaniği (Hertzian Contact)."},
             "13:15 - 14:45": {"kat": "Talaşlı İmalat", "is": "Metal kesmede atomik plastik deformasyon, atomik kayma düzlemleri (slip planes) ve dislokasyon hareketleri."},
             "15:15 - 16:45": {"kat": "Veri ve Kontrol", "is": "Veri toplamaya giriş: Sensör okumaları nasıl sayısal koda dönüşür? Analog-Dijital dönüşüm temelleri."}
         },
@@ -137,8 +137,8 @@ baslangic_mufredati = {
         "Cuma": {
             "08:15 - 09:45": {"kat": "Haftalık Tekrar", "is": "Bütünsel Değerlendirme: Bir üretim parçasının tahribatlı ve tahribatsız test planlamasının yapılması."},
             "10:15 - 11:45": {"kat": "Haftalık Tekrar", "is": "Bütünsel Değerlendirme: Sistematik bir hata senaryosuna FMEA tablosu hazırlayıp RÖS değerlerini belirleme."},
-            "13:15 - 14:45": {"kat": "Bütünsel Değerlendirme: Takım malzemesi, kaplama ve ilerleme hızının yüzey pürüzlülüğüne toplam etkisinin analizi."},
-            "15:15 - 16:45": {"kat": "Son 4 haftanın özeti: Atomik yapıdan başlayan kalite ve mekanik sürecinin sistem standartlarına (WPS, FMEA) nasıl dönüştüğünün raporlanması."}
+            "13:15 - 14:45": {"kat": "Haftalık Tekrar", "is": "Takım malzemesi, kaplama ve ilerleme hızının yüzey pürüzlülüğüne toplam etkisinin analizi."},
+            "15:15 - 16:45": {"kat": "Haftalık Tekrar", "is": "Son 4 haftanın özeti: Atomik yapıdan başlayan kalite ve mekanik sürecinin sistem standartlarına (WPS, FMEA) nasıl dönüştüğünün raporlanması."}
         }
     }
 }
@@ -146,7 +146,7 @@ baslangic_mufredati = {
 bilimsel_tarih = {
     "Pazartesi": "15 Nisan 1752 - Benjamin Franklin, uçurtma deneyi ile yıldırımın elektriksel yapısını kanıtladı ve paratoner (yıldırımsavar) sistemlerinin mekanik gelişimine temel oluşturdu.",
     "Salı": "12 Kasım 1903 - Lebaudy kardeşler, kontrollü ilk başarılı zeplin uçuşunu gerçekleştirerek aerodinamik sevk ve itki sistemleri tasarımında yeni bir dönem başlattı.",
-    "Çarşamba": "17 Aralık 1903 - Wright Kardeşler, ilk motorlu ve kontrol edilebilir aerodinamik uçuşu gerçekleştirerek modern havacılık mühendisliğinin miladını yazdı.",
+    "Çarşamba": "17 Aralık 1903 - Wright Kardeşler, ilk motorlu ve kontrollü aerodinamik uçuşu gerçekleştirerek modern havacılık mühendisliğinin miladını yazdı.",
     "Perşembe": "10 Mart 1876 - Alexander Graham Bell, ilk başarılı telefon görüşmesini tamamlayarak elektro-mekanik sinyal iletimi mimarisini kurdu.",
     "Cuma": "2 Aralık 1942 - Enrico Fermi liderliğindeki mühendislik heyeti, Chicago Pile-1 reaktöründe ilk yapay ve kontrollü nükleer zincirleme reaksiyonu gerçekleştirerek nükleer enerji mühendisliği çağını başlattı."
 }
@@ -312,7 +312,7 @@ with tab_gorunum:
                   placeholder="Elde edilen sonuçlar ve kapanış verileri...")
     st.markdown("---")
     
-    # YENİ EKLENEN BÖLÜM: GENEL GÜNLÜK NOTLAR
+    # GENEL GÜNLÜK NOTLAR
     st.subheader("Genel Günlük Notlar")
     st.markdown("Gün boyunca aldığınız ek notlar, hesaplamalar ve fikirler buraya kalıcı olarak kaydedilir.")
     kgel = f"{selected_week}_{selected_day}_genel"
@@ -336,7 +336,7 @@ with tab_gorunum:
     st.text(bilimsel_tarih[selected_day])
 
 
-# === SEKME 2: MÜFREDAT DÜZENLEME ALANI (FORMLU KALICI KAYIT) ===
+# === SEKME 2: MÜFREDAT DÜZENLEME ALANI ===
 with tab_duzenle:
     st.subheader("Müfredat Verilerini Düzenle")
     st.markdown("İlgili saat bloğundaki akademik konuyu kalıcı olarak değiştirmek için aşağıdaki alanları güncelleyerek kaydet butonuna basınız.")
